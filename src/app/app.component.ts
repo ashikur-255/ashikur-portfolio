@@ -120,9 +120,9 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   // ── Stats ────────────────────────────────────────────────────────────────
   readonly statsList = [
     { key: 'Projects',     value: 7 },
-    { key: 'Experience',   value: 1  },
-    { key: 'Clients',      value: 0  },
-    { key: 'Certificates', value: 1  },
+    { key: 'Experience',   value: 2 },
+    { key: 'Clients',      value: 10 },
+    { key: 'Certificates', value: 1 },
   ];
 
   // ── Bio ──────────────────────────────────────────────────────────────────
@@ -326,7 +326,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
 
   // ── Achievements ─────────────────────────────────────────────────────────
   readonly achievements: Achievement[] = [
-    { icon: '⏱', title: '1+ Years Experience',   description: 'Professional software development experience', percentage: 85 },
+    { icon: '⏱', title: '2+ Years Experience',   description: 'Professional software development experience', percentage: 85 },
     { icon: '🚀', title: '7+ Projects Delivered', description: 'Successfully completed full stack projects', percentage: 90 },
     { icon: '👥', title: 'Team Leadership',       description: 'Led development teams in multiple projects', percentage: 75 },
     { icon: '📚', title: 'Continuous Learning',   description: 'Always exploring new technologies and best practices', percentage: 95 },
