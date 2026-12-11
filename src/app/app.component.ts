@@ -263,17 +263,6 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
       tags: ['ASP.NET Core MVC', 'Web API', 'C#', 'Angular', 'SQL Server'],
     },
     {
-      role:    'Web, CMS & DevOps Developer (Freelance)',
-      company: 'clickebd.xyz & Client Projects',
-      period:  '2024 — Present',
-      points: [
-        'Delivered production web platforms including Doctor Appointment System, BDFashions Ecommerce, and SmartMart POS.',
-        'Built and customized WordPress websites and Shopify themes (Liquid, custom sections, checkout & storefront UX).',
-        'Configured Docker multi-stage builds, Nginx reverse proxies, and automated CI/CD pipelines for zero-downtime releases.',
-      ],
-      tags: ['WordPress', 'Shopify', 'Docker', 'Nginx', 'GitHub Actions'],
-    },
-    {
       role:    'Computer Operator',
       company: 'Labaid Cardiac Hospital',
       period:  '2022 — 2023',
