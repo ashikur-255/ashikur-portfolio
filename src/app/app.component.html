@@ -273,13 +273,13 @@
         <h2 class="section__title"><span class="section__index">07</span> Projects</h2>
         <div class="projects">
           <div class="project glass-effect" *ngFor="let p of projects">
-            <div class="project__image" *ngIf="p.image">
+            <a class="project__image" *ngIf="p.image" [href]="p.liveUrl || p.link" target="_blank" rel="noopener" [title]="'Visit ' + p.name">
               <img [src]="p.image" [alt]="p.name + ' screenshot'" width="800" height="450" loading="lazy" decoding="async" (error)="onImageError($event, p.name + ' project preview')" />
-            </div>
+            </a>
             <div class="project__top">
               <h3>{{ p.name }}</h3>
               <div class="project__links">
-                <a [href]="p.link" target="_blank" rel="noopener" class="project__link" title="View on GitHub">
+                <a [href]="p.liveUrl || p.link" target="_blank" rel="noopener" class="project__link" [title]="p.liveUrl ? 'Open Live Site' : 'View on GitHub'">
                   <span class="project__arrow">↗</span>
                 </a>
               </div>
@@ -290,7 +290,8 @@
               <code class="tag tag--sm" *ngFor="let t of p.tech">{{ t }}</code>
             </div>
             <div class="project__actions">
-              <a [href]="p.link" target="_blank" rel="noopener" class="btn btn--sm btn--primary">View Code</a>
+              <a *ngIf="p.liveUrl" [href]="p.liveUrl" target="_blank" rel="noopener" class="btn btn--sm btn--primary">Live Demo</a>
+              <a [href]="p.link" target="_blank" rel="noopener" class="btn btn--sm" [ngClass]="p.liveUrl ? 'btn--ghost' : 'btn--primary'">View Code</a>
             </div>
           </div>
         </div>

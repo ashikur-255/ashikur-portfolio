@@ -46,6 +46,7 @@ interface Project {
   description: string;
   tech: string[];
   link: string;
+  liveUrl?: string;
   image?: string;
 }
 
@@ -250,28 +251,31 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   // (this is intentional graceful degradation, not a bug).
   readonly projects: Project[] = [
     {
-      name:        'DoctorAppointment',
+      name:        'Doctor Appointment System',
       tagline:     'Healthcare booking platform',
-      description: 'A web application for scheduling doctor appointments, managing patient and doctor records, and streamlining hospital front-desk workflows.',
-      tech:  ['ASP.NET Core MVC', 'C#', 'SQL Server', 'Bootstrap'],
-      link:  'https://github.com/ashikur-255/Doctor-Appoinment-System-',
-      image: 'assets/projects/doctorappointment.jpg',
+      description: 'A full stack healthcare platform for discovering medical specialists, booking doctor appointments online, and managing patient, doctor, and front-desk workflows.',
+      tech:    ['ASP.NET Core MVC', 'C#', 'SQL Server', 'Bootstrap'],
+      link:    'https://github.com/ashikur-255/Doctor-Appoinment-System-',
+      liveUrl: 'https://doctor.clickebd.xyz/',
+      image:   'assets/projects/doctorappointment.jpg',
     },
     {
-      name:        'Ecommerce',
+      name:        'BDFashions Ecommerce',
       tagline:     'Online storefront & admin panel',
-      description: 'A full stack e-commerce application covering product catalogue, cart, checkout, and an admin panel for managing inventory and orders.',
-      tech:  ['ASP.NET Core MVC', 'C#', 'SQL Server', 'JavaScript'],
-      link:  'https://github.com/ashikur-255/Ecommerce',
-      image: 'assets/projects/ecommerce.jpg',
+      description: 'A modern full stack e-commerce storefront and admin panel featuring new arrivals, product search, wishlist, cart, checkout, and order & inventory management.',
+      tech:    ['ASP.NET Core MVC', 'C#', 'SQL Server', 'JavaScript'],
+      link:    'https://github.com/ashikur-255/Ecommerce',
+      liveUrl: 'https://www.clickebd.xyz/',
+      image:   'assets/projects/ecommerce.jpg',
     },
     {
-      name:        'NewsPortal',
-      tagline:     'Content publishing system',
-      description: 'A news publishing platform with category-based articles, an editor dashboard, and role-based access for authors and administrators.',
-      tech:  ['ASP.NET Core MVC', 'C#', 'SQL Server', 'API Integration'],
-      link:  'https://github.com/ashikur-255/Express-News-Portal',
-      image: 'assets/projects/newsportal.jpg',
+      name:        'SmartMart POS',
+      tagline:     'Point of Sale & inventory system',
+      description: 'A comprehensive POS billing and retail management dashboard with real-time sales analytics, purchase & expense tracking, inventory alerts, refunds, and role-based user management.',
+      tech:    ['ASP.NET Core', 'C#', 'SQL Server', 'REST API'],
+      link:    'https://github.com/ashikur-255',
+      liveUrl: 'https://smartmart.clickebd.xyz/',
+      image:   'assets/projects/smartmart.jpg',
     },
   ];
 

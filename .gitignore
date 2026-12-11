@@ -1,1 +1,22 @@
-.angular/cache/ 
+# Dependencies
+node_modules/
+
+# Angular build & cache
+dist/
+.angular/
+tmp/
+out-tsc/
+
+# Environment & logs
+.env
+.env.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDE & OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
