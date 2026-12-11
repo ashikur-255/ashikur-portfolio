@@ -240,7 +240,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly experience: Experience[] = [
     {
       role:    'Web Developer',
-      company: 'e-Learning & Earning Ltd.',
+      company: 'eLearning & Earning Ltd. (Promise Group)',
       period:  'August 2026 — Present',
       current: true,
       points: [
