@@ -148,10 +148,10 @@
           </div>
           <ul class="about__facts">
             <li><span>Based in</span>     <strong>{{ location }}</strong></li>
-            <li><span>Focus</span>        <strong>ASP.NET Core MVC | WEB API &amp; C#</strong></li>
-            <li><span>Also building with</span><strong>JavaScript &amp; SQL Server</strong></li>
+            <li><span>Focus</span>        <strong>ASP.NET Core MVC | Web API &amp; C#</strong></li>
+            <li><span>Frontend &amp; CMS</span><strong>Angular, React, WordPress &amp; Shopify</strong></li>
+            <li><span>DevOps</span>       <strong>Docker &amp; GitHub Actions CI/CD</strong></li>
             <li><span>Open to</span>      <strong>Full stack roles &amp; freelance</strong></li>
-            <li><span>Experience</span>   <strong>1+ Years</strong></li>
           </ul>
         </div>
       </div>
@@ -163,8 +163,11 @@
         <h2 class="section__title"><span class="section__index">02</span> Skills</h2>
 
         <div class="skills">
-          <div class="skills__group" *ngFor="let group of skillGroups">
-            <h3 class="skills__title">{{ group.title }}</h3>
+          <div class="skills__group glass-effect" *ngFor="let group of skillGroups">
+            <div class="skills__head">
+              <h3 class="skills__title">{{ group.title }}</h3>
+              <span class="skills__badge" *ngIf="group.badge">{{ group.badge }}</span>
+            </div>
             <div class="skills__tags">
               <code class="tag" *ngFor="let item of group.items">{{ item }}</code>
             </div>
@@ -177,7 +180,7 @@
               <h3 class="skills__title">Proficiency</h3>
               <p class="proficiency__intro">Hover a cube to explore my confidence across the stack.</p>
             </div>
-            <span class="proficiency__badge">12 CORE SKILLS</span>
+            <span class="proficiency__badge">{{ detailedSkills.length }} CORE SKILLS</span>
           </div>
           <div class="proficiency-grid">
             <article class="skill-cube" *ngFor="let skill of detailedSkills; let i = index"
@@ -203,15 +206,21 @@
         <ol class="timeline">
           <li class="timeline__item" *ngFor="let job of experience">
             <div class="timeline__dot" [class.timeline__dot--active]="job.current"></div>
-            <div class="timeline__body">
+            <div class="timeline__body glass-effect">
               <div class="timeline__head">
-                <h3>{{ job.role }}</h3>
+                <div class="timeline__role-wrap">
+                  <h3>{{ job.role }}</h3>
+                  <span class="timeline__badge" *ngIf="job.current">Current</span>
+                </div>
                 <span class="timeline__period">{{ job.period }}</span>
               </div>
               <p class="timeline__company">{{ job.company }}</p>
               <ul class="timeline__points">
                 <li *ngFor="let point of job.points">{{ point }}</li>
               </ul>
+              <div class="timeline__tags" *ngIf="job.tags?.length">
+                <code class="tag tag--sm" *ngFor="let tag of job.tags">{{ tag }}</code>
+              </div>
             </div>
           </li>
         </ol>

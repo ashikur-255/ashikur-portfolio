@@ -22,6 +22,7 @@ interface StackLayer {
 
 interface SkillGroup {
   title: string;
+  badge?: string;
   items: string[];
 }
 
@@ -30,6 +31,7 @@ interface Experience {
   company: string;
   period: string;
   points: string[];
+  tags?: string[];
   current?: boolean;
 }
 
@@ -126,17 +128,17 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   // ── Bio ──────────────────────────────────────────────────────────────────
   readonly bio =
     'Full Stack Web Developer with hands-on experience designing, building, and ' +
-    'maintaining responsive web applications. I work across the stack — from C# and ' +
-    'ASP.NET Core on the server to clean, usable interfaces on the client — with a ' +
-    'focus on solving real problems and shipping software that holds up in production.';
+    'deploying production web applications. I work across ASP.NET Core, C#, Angular, ' +
+    'and React, customize WordPress & Shopify themes, and ship reliable software ' +
+    'using Docker containers and automated CI/CD pipelines.';
 
   // ── Typing animation ─────────────────────────────────────────────────────
   readonly roles = [
     'Full Stack Web Developer',
-    'ASP.NET Core Specialist',
-    'C# Developer',
-    'UI/UX Enthusiast',
-    'Debugger',
+    'ASP.NET Core & C# Specialist',
+    'WordPress & Shopify Developer',
+    'Docker & CI/CD Practitioner',
+    'Angular & React Developer',
   ];
   currentRoleIndex = 0;
   displayedRole    = '';
@@ -162,50 +164,76 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   ];
 
   // ── Stack visual ─────────────────────────────────────────────────────────
- stackLayers = [
-  {
-    label: 'Frontend',
-    detail: 'Angular · React · TypeScript · HTML · CSS'
-  },
-  {
-    label: 'Backend',
-    detail: 'ASP.NET Core · C# · REST API · JWT'
-  },
-  {
-    label: 'Database',
-    detail: 'SQL Server · Entity Framework Core'
-  },
-  {
-    label: 'Architecture',
-    detail: 'Clean Architecture · MVC · Repository Pattern'
-  },
-  {
-    label: 'Tools & DevOps',
-    detail: 'Git · GitHub · Swagger · Visual Studio'
-  }
-];
+  stackLayers = [
+    {
+      label: 'Frontend',
+      detail: 'Angular · React · TypeScript · Tailwind CSS'
+    },
+    {
+      label: 'Backend',
+      detail: 'ASP.NET Core · C# · REST API · JWT'
+    },
+    {
+      label: 'CMS & Commerce',
+      detail: 'WordPress · Shopify Theme Customization · Liquid'
+    },
+    {
+      label: 'Database',
+      detail: 'SQL Server · MongoDB · Entity Framework Core'
+    },
+    {
+      label: 'DevOps & CI/CD',
+      detail: 'Docker · GitHub Actions · Nginx · Git'
+    }
+  ];
 
   // ── Skills ───────────────────────────────────────────────────────────────
   readonly skillGroups: SkillGroup[] = [
-    { title: 'Backend',  items: ['ASP.NET Core MVC','ASP.NET Core Web API', 'C#', 'API Integration', 'Authentication','Role Base Authorization'] },
-    { title: 'Frontend', items: ['Angular','React','HTML', 'CSS', 'Bootstrap','Tailwind CSS', 'JavaScript'] },
-    { title: 'Data',     items: ['SQL Server','MongoDB' ,'Database Management'] },
-    { title: 'Practice', items: ['Problem-Solving', 'Debugging', 'Team Collaboration'] },
+    {
+      title: 'Backend',
+      badge: 'API & Core',
+      items: ['ASP.NET Core MVC', 'ASP.NET Core Web API', 'C#', 'API Integration', 'Authentication', 'Role-Based Authorization'],
+    },
+    {
+      title: 'Frontend',
+      badge: 'UI & SPA',
+      items: ['Angular', 'React', 'TypeScript', 'JavaScript', 'HTML5 & CSS3', 'Tailwind CSS', 'Bootstrap'],
+    },
+    {
+      title: 'CMS & E-Commerce',
+      badge: 'Storefronts',
+      items: ['WordPress', 'WordPress Theme Customization', 'Shopify', 'Shopify Theme Customization', 'Liquid', 'WooCommerce'],
+    },
+    {
+      title: 'DevOps & CI/CD',
+      badge: 'Deployment',
+      items: ['Docker', 'Docker Compose', 'CI/CD Pipelines', 'GitHub Actions', 'Nginx', 'Git & GitHub'],
+    },
+    {
+      title: 'Data',
+      badge: 'Storage',
+      items: ['SQL Server', 'MongoDB', 'Entity Framework Core', 'Database Management'],
+    },
+    {
+      title: 'Practice',
+      badge: 'Engineering',
+      items: ['Clean Architecture', 'Problem-Solving', 'Debugging', 'Team Collaboration'],
+    },
   ];
 
   readonly detailedSkills = [
-    { name: 'ASP.NET Core MVC', level: 85 },
-    { name: 'ASP.NET Core Web API', level: 85 },
-    { name: 'C#',               level: 80 },
-    { name: 'SQL Server',       level: 80 },
-    { name: 'MongoDB',          level: 80 },
-    { name: 'Angular',          level: 85 },
-    { name: 'React',            level: 90 },
-    { name: 'JavaScript',       level: 70 },
-    { name: 'Node.js',          level: 80 },
-    { name: 'Bootstrap',        level: 85 },
-    { name: 'HTML & CSS',       level: 85 },
-    { name: 'Tailwind CSS',     level: 85 },
+    { name: 'ASP.NET Core MVC',       level: 85 },
+    { name: 'ASP.NET Core Web API',   level: 85 },
+    { name: 'C#',                     level: 80 },
+    { name: 'Angular',                level: 85 },
+    { name: 'React',                  level: 90 },
+    { name: 'SQL Server',             level: 80 },
+    { name: 'MongoDB',                level: 80 },
+    { name: 'WordPress',              level: 85 },
+    { name: 'Shopify Customization',  level: 85 },
+    { name: 'Docker',                 level: 80 },
+    { name: 'CI/CD (GitHub Actions)', level: 80 },
+    { name: 'Tailwind CSS',           level: 85 },
   ];
 
   // ── Experience ───────────────────────────────────────────────────────────
@@ -216,12 +244,24 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
       period:  '2025 — Present',
       current: true,
       points: [
-        'Develop and maintain responsive web applications and software solutions.',
-        'Collaborate with teams to design and implement user-focused features.',
-        'Manage databases, APIs, and application performance optimization.',
-        'Troubleshoot, debug, and improve existing systems efficiently.',
-        'Maintain project documentation and ensure high-quality code standards.',
+        'Architect and build full-stack web applications using ASP.NET Core MVC/Web API, C#, Angular, React, and SQL Server.',
+        'Implement secure JWT authentication, role-based authorization, and clean RESTful API integrations.',
+        'Containerize applications with Docker and automate build, test, and deployment workflows via GitHub Actions CI/CD.',
+        'Optimize database queries, front-end performance, and responsive UI across desktop and mobile devices.',
       ],
+      tags: ['ASP.NET Core', 'C#', 'Angular', 'SQL Server', 'Docker', 'CI/CD'],
+    },
+    {
+      role:    'Web, CMS & DevOps Developer (Freelance)',
+      company: 'clickebd.xyz & Client Projects',
+      period:  '2024 — Present',
+      current: true,
+      points: [
+        'Delivered production web platforms including Doctor Appointment System, BDFashions Ecommerce, and SmartMart POS.',
+        'Built and customized WordPress websites and Shopify themes (Liquid, custom sections, checkout & storefront UX).',
+        'Configured Docker multi-stage builds, Nginx reverse proxies, and automated CI/CD pipelines for zero-downtime releases.',
+      ],
+      tags: ['WordPress', 'Shopify', 'Docker', 'Nginx', 'GitHub Actions'],
     },
     {
       role:    'Computer Operator',
@@ -233,6 +273,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
         'Prepared discharge summaries, reports, and operational documents.',
         'Ensured data accuracy, confidentiality, and smooth system operation.',
       ],
+      tags: ['Data Management', 'Hospital Systems', 'Documentation'],
     },
   ];
 
