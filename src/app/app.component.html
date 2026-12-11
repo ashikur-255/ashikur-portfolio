@@ -204,13 +204,13 @@
       <div #reveal class="reveal">
         <h2 class="section__title"><span class="section__index">03</span> Experience</h2>
         <ol class="timeline">
-          <li class="timeline__item" *ngFor="let job of experience">
+          <li class="timeline__item" *ngFor="let job of experience" [class.timeline__item--current]="job.current">
             <div class="timeline__dot" [class.timeline__dot--active]="job.current"></div>
-            <div class="timeline__body glass-effect">
+            <div class="timeline__body glass-effect" [class.timeline__body--current]="job.current">
               <div class="timeline__head">
                 <div class="timeline__role-wrap">
                   <h3>{{ job.role }}</h3>
-                  <span class="timeline__badge" *ngIf="job.current">Current</span>
+                  <span class="timeline__badge" *ngIf="job.current"><span class="timeline__pulse"></span>Present</span>
                 </div>
                 <span class="timeline__period">{{ job.period }}</span>
               </div>

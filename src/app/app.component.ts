@@ -239,23 +239,33 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   // ── Experience ───────────────────────────────────────────────────────────
   readonly experience: Experience[] = [
     {
-      role:    'Full Stack Web Developer',
-      company: 'Islamic Development Bank (BISEW)',
-      period:  '2025 — Present',
+      role:    'Web Developer',
+      company: 'e-Learning & Earning Ltd.',
+      period:  'August 2026 — Present',
       current: true,
       points: [
-        'Architect and build full-stack web applications using ASP.NET Core MVC/Web API, C#, Angular, React, and SQL Server.',
-        'Implement secure JWT authentication, role-based authorization, and clean RESTful API integrations.',
-        'Containerize applications with Docker and automate build, test, and deployment workflows via GitHub Actions CI/CD.',
-        'Optimize database queries, front-end performance, and responsive UI across desktop and mobile devices.',
+        'Develop and maintain production web applications, custom WordPress sites, and Shopify themes tailored to business goals.',
+        'Build full-stack features and RESTful APIs using ASP.NET Core, C#, Angular, React, and SQL Server.',
+        'Containerize services with Docker and automate testing, builds, and deployments using GitHub Actions CI/CD and Nginx.',
+        'Collaborate with cross-functional teams to optimize performance, security, and responsive user experience.',
       ],
-      tags: ['ASP.NET Core', 'C#', 'Angular', 'SQL Server', 'Docker', 'CI/CD'],
+      tags: ['ASP.NET Core', 'Angular', 'WordPress', 'Shopify', 'Docker', 'CI/CD'],
+    },
+    {
+      role:    'Full Stack Web Developer (Trainee)',
+      company: 'Islamic Development Bank (BISEW)',
+      period:  '2025 — June 2026',
+      points: [
+        'Completed intensive full-stack web development training specializing in ASP.NET Core MVC/Web API, C#, Angular, React, and SQL Server.',
+        'Implemented secure JWT authentication, role-based authorization, and clean RESTful API integrations.',
+        'Designed normalized database schemas, optimized queries, and built responsive interfaces.',
+      ],
+      tags: ['ASP.NET Core MVC', 'Web API', 'C#', 'Angular', 'SQL Server'],
     },
     {
       role:    'Web, CMS & DevOps Developer (Freelance)',
       company: 'clickebd.xyz & Client Projects',
       period:  '2024 — Present',
-      current: true,
       points: [
         'Delivered production web platforms including Doctor Appointment System, BDFashions Ecommerce, and SmartMart POS.',
         'Built and customized WordPress websites and Shopify themes (Liquid, custom sections, checkout & storefront UX).',
@@ -322,7 +332,7 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
 
   // ── Certifications ───────────────────────────────────────────────────────
   readonly certifications: Certification[] = [
-    { name: 'Full Stack Web Development',     issuer: 'IsDB-BISEW',     year: '2025' },
+    { name: 'Full Stack Web Development',     issuer: 'IsDB-BISEW',     year: 'June 2026' },
   ];
 
   // ── Achievements ─────────────────────────────────────────────────────────
